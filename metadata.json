@@ -1,0 +1,6 @@
+{
+  "name": "Deccan Dormitory",
+  "description": "Budget-friendly accommodation and dormitory stay in Erragadda, Hyderabad with direct WhatsApp booking enquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
