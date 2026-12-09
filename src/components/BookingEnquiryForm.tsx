@@ -1,4 +1,4 @@
-﻿import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle, ArrowUpRight, BedDouble, Calendar, Check,
   CheckCircle2, Clock, MessageCircle, Minus, Plus, RotateCcw,
@@ -125,7 +125,7 @@ export function BookingEnquiryForm({ selectedRoomId, onRoomPreferenceChange, foc
           <label className="block text-xs font-700 text-[#94A3B8] uppercase tracking-widest mb-3">
             Room type
           </label>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Room type">
             {PROPERTY_CONFIG.rooms.map(room => {
               const sel = values.roomPreference === room.id;
               return (
@@ -133,7 +133,7 @@ export function BookingEnquiryForm({ selectedRoomId, onRoomPreferenceChange, foc
                   key={room.id} type="button" role="radio" aria-checked={sel}
                   onClick={() => update('roomPreference', room.id)}
                   className={`relative flex flex-col text-left rounded-xl border-2 p-4 transition-all cursor-pointer ${
-                    sel ? 'border-[#E8450A] bg-orange-50/40' : 'border-[#F1F5F9] hover:border-[#E2E8F0]'
+                    sel ? 'border-[#E8450A] ring-2 ring-[#E8450A]/20 bg-orange-50/50' : 'border-[#F1F5F9] hover:border-[#E2E8F0]'
                   }`}
                 >
                   {sel && (
@@ -177,10 +177,10 @@ export function BookingEnquiryForm({ selectedRoomId, onRoomPreferenceChange, foc
               </span>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <input
-                ref={cinRef} id="checkIn" type="date" min={todayStr}
+                ref={cinRef} id="checkIn" type="date" aria-label="Check-in date" min={todayStr}
                 value={values.checkIn} onChange={e => update('checkIn', e.target.value)}
                 className={errors.checkIn ? fieldErr : field}
               />
@@ -190,7 +190,7 @@ export function BookingEnquiryForm({ selectedRoomId, onRoomPreferenceChange, foc
             </div>
             <div>
               <input
-                ref={coutRef} id="checkOut" type="date" min={minCout}
+                ref={coutRef} id="checkOut" type="date" aria-label="Check-out date" min={minCout}
                 value={values.checkOut} onChange={e => update('checkOut', e.target.value)}
                 className={errors.checkOut ? fieldErr : field}
               />
@@ -202,22 +202,22 @@ export function BookingEnquiryForm({ selectedRoomId, onRoomPreferenceChange, foc
         </div>
 
         {/* ── Guests + Arrival ── */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="text-xs font-700 text-[#94A3B8] uppercase tracking-widest mb-2 block">Guests</label>
-            <div className="flex h-11 items-center justify-between rounded-xl border border-[#E2E8F0] bg-white px-1">
-              <button type="button" onClick={() => update('guests', Math.max(1, values.guests - 1))}
+            <div className="flex h-12 sm:h-11 items-center justify-between rounded-xl border border-[#E2E8F0] bg-white px-1">
+              <button type="button" aria-label="Decrease guests" onClick={() => update('guests', Math.max(1, values.guests - 1))}
                 disabled={values.guests <= 1}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#374151] hover:bg-[#F8FAFC] disabled:opacity-30 cursor-pointer"
+                className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-[#374151] hover:bg-[#F8FAFC] disabled:opacity-30 cursor-pointer"
               >
-                <Minus className="h-3.5 w-3.5" />
+                <Minus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
               </button>
               <span className="text-sm font-700 text-[#111827] tabular-nums">{values.guests}</span>
-              <button type="button" onClick={() => update('guests', Math.min(20, values.guests + 1))}
+              <button type="button" aria-label="Increase guests" onClick={() => update('guests', Math.min(20, values.guests + 1))}
                 disabled={values.guests >= 20}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#374151] hover:bg-[#F8FAFC] disabled:opacity-30 cursor-pointer"
+                className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-[#374151] hover:bg-[#F8FAFC] disabled:opacity-30 cursor-pointer"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
               </button>
             </div>
             {unitsLabel && <p className="mt-1 text-[11px] text-[#94A3B8]">{unitsLabel}</p>}
@@ -243,7 +243,7 @@ export function BookingEnquiryForm({ selectedRoomId, onRoomPreferenceChange, foc
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <input
-                ref={nameRef} id="name" type="text" autoComplete="name"
+                ref={nameRef} id="name" type="text" autoComplete="name" aria-label="Full name"
                 placeholder="Full name *"
                 value={values.guestName} onChange={e => update('guestName', e.target.value)}
                 className={errors.guestName ? fieldErr : field}
@@ -252,7 +252,7 @@ export function BookingEnquiryForm({ selectedRoomId, onRoomPreferenceChange, foc
             </div>
             <div>
               <input
-                ref={phoneRef} id="phone" type="tel" inputMode="tel" autoComplete="tel"
+                ref={phoneRef} id="phone" type="tel" inputMode="tel" autoComplete="tel" aria-label="WhatsApp number"
                 placeholder="WhatsApp number *"
                 value={values.phone} onChange={e => update('phone', e.target.value)}
                 className={errors.phone ? fieldErr : field}
@@ -261,7 +261,7 @@ export function BookingEnquiryForm({ selectedRoomId, onRoomPreferenceChange, foc
             </div>
           </div>
           <textarea
-            id="notes" rows={2} placeholder="Special requests (optional)"
+            id="notes" rows={2} aria-label="Special requests" placeholder="Special requests (optional)"
             value={values.notes} onChange={e => update('notes', e.target.value)}
             className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#CBD5E1] resize-none focus:border-[#E8450A] focus:outline-none transition-colors"
           />

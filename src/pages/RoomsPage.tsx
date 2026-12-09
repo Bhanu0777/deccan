@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { RoomsSection } from '../components/RoomsSection';
 import { PROPERTY_CONFIG, RoomOption } from '../config/propertyConfig';
@@ -131,4 +131,3 @@ export function RoomsPage({
     </>
   );
 }
-

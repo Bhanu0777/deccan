@@ -1,4 +1,4 @@
-﻿import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { PagePath } from '../routes';
 
 interface PageHeaderProps {

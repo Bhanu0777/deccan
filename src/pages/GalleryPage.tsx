@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { GallerySection } from '../components/GallerySection';
 import { PageHeader } from '../components/PageHeader';
 import { PagePath } from '../routes';
@@ -44,4 +44,3 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
     </>
   );
 }
-

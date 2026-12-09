@@ -1,4 +1,4 @@
-﻿import { MapPin, Phone, ExternalLink, Clock } from 'lucide-react';
+import { MapPin, Phone, ExternalLink, Clock } from 'lucide-react';
 import { BookingEnquiryForm } from '../components/BookingEnquiryForm';
 import { PROPERTY_CONFIG } from '../config/propertyConfig';
 import { PagePath } from '../routes';

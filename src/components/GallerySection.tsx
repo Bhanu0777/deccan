@@ -41,7 +41,7 @@ export function GallerySection() {
           <div
             role="tablist"
             aria-label="Filter gallery"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+            className="flex items-center gap-1 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1 overflow-x-auto scrollbar-none max-w-full"
           >
             {GALLERY_TABS.map((tab) => {
               const isActive = activeTab === tab;
@@ -52,7 +52,7 @@ export function GallerySection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab)}
-                  className={`min-h-8 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] ${
+                  className={`min-h-8 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] ${
                     isActive
                       ? 'bg-[#111827] text-white shadow-sm'
                       : 'text-[#64748B] hover:text-[#111827]'

@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { FacilitiesSection } from '../components/FacilitiesSection';
 import { PageHeader } from '../components/PageHeader';
 import { PROPERTY_CONFIG } from '../config/propertyConfig';
@@ -12,7 +12,7 @@ const PRE_ARRIVAL_ITEMS = [
   {
     title: 'Check-in & Check-out Timings',
     detail:
-      'Listings vary between 1:00 PM â€“ 2:00 PM check-in and 11:00 AM â€“ 12:00 PM check-out. Confirm your exact arrival time on WhatsApp.',
+      'Listings vary between 1:00 PM – 2:00 PM check-in and 11:00 AM – 12:00 PM check-out. Confirm your exact arrival time on WhatsApp.',
   },
   {
     title: 'Dormitory Section Policy',
@@ -93,4 +93,3 @@ export function FacilitiesPage({ onNavigate }: FacilitiesPageProps) {
     </>
   );
 }
-

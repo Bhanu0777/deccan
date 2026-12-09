@@ -1,22 +1,31 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { TopBar } from './components/TopBar';
 import { PROPERTY_CONFIG, RoomOption } from './config/propertyConfig';
-import { BookPage } from './pages/BookPage';
-import { FacilitiesPage } from './pages/FacilitiesPage';
-import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
-import { LocationPage } from './pages/LocationPage';
-import { RoomsPage } from './pages/RoomsPage';
 import { normalizePagePath, PagePath, ROUTES } from './routes';
+
+const RoomsPage = lazy(() =>
+  import('./pages/RoomsPage').then((m) => ({ default: m.RoomsPage }))
+);
+const FacilitiesPage = lazy(() =>
+  import('./pages/FacilitiesPage').then((m) => ({ default: m.FacilitiesPage }))
+);
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
+);
+const LocationPage = lazy(() =>
+  import('./pages/LocationPage').then((m) => ({ default: m.LocationPage }))
+);
+const BookPage = lazy(() =>
+  import('./pages/BookPage').then((m) => ({ default: m.BookPage }))
+);
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState<PagePath>(() =>
     normalizePagePath(window.location.pathname)
   );
-  const [selectedRoomId, setSelectedRoomId] = useState<string>(
-    PROPERTY_CONFIG.rooms[0]?.id ?? 'Any Available Room / Dormitory'
-  );
+  const [selectedRoomId, setSelectedRoomId] = useState<string>('');
   const [focusTrigger, setFocusTrigger] = useState(0);
 
   const navigate = useCallback((path: PagePath) => {
@@ -40,9 +49,34 @@ export default function App() {
 
   useEffect(() => {
     const route = ROUTES.find((r) => r.path === currentPath);
-    if (route) {
-      document.title = `${PROPERTY_CONFIG.brand.name} — ${route.titleSuffix}`;
+    const fullTitle = route
+      ? `${PROPERTY_CONFIG.brand.name} — ${route.titleSuffix}`
+      : PROPERTY_CONFIG.brand.name;
+
+    document.title = fullTitle;
+
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
     }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    const upsertMeta = (attr: 'property' | 'name', key: string, value: string) => {
+      let tag = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attr, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', value);
+    };
+
+    upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:title', fullTitle);
+    upsertMeta('name', 'twitter:title', fullTitle);
   }, [currentPath]);
 
   const handleSelectRoom = (room: RoomOption) => {
@@ -62,26 +96,32 @@ export default function App() {
             onNavigate={navigate}
           />
         )}
-        {currentPath === '/rooms' && (
-          <RoomsPage
-            selectedRoomId={selectedRoomId}
-            onSelectRoom={handleSelectRoom}
-            onNavigate={navigate}
-          />
-        )}
-        {currentPath === '/facilities' && (
-          <FacilitiesPage onNavigate={navigate} />
-        )}
-        {currentPath === '/gallery' && <GalleryPage onNavigate={navigate} />}
-        {currentPath === '/location' && <LocationPage onNavigate={navigate} />}
-        {currentPath === '/book' && (
-          <BookPage
-            selectedRoomId={selectedRoomId}
-            onRoomPreferenceChange={setSelectedRoomId}
-            focusTrigger={focusTrigger}
-            onNavigate={navigate}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="min-h-[60vh] bg-white" aria-busy="true" aria-label="Loading page" />
+          }
+        >
+          {currentPath === '/rooms' && (
+            <RoomsPage
+              selectedRoomId={selectedRoomId}
+              onSelectRoom={handleSelectRoom}
+              onNavigate={navigate}
+            />
+          )}
+          {currentPath === '/facilities' && (
+            <FacilitiesPage onNavigate={navigate} />
+          )}
+          {currentPath === '/gallery' && <GalleryPage onNavigate={navigate} />}
+          {currentPath === '/location' && <LocationPage onNavigate={navigate} />}
+          {currentPath === '/book' && (
+            <BookPage
+              selectedRoomId={selectedRoomId}
+              onRoomPreferenceChange={setSelectedRoomId}
+              focusTrigger={focusTrigger}
+              onNavigate={navigate}
+            />
+          )}
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigate} />

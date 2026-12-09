@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -65,11 +65,11 @@ export function LocationSection({ onNavigate }: LocationSectionProps) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pl-7">
+                <div className="flex flex-wrap gap-2 pl-0 sm:pl-7">
                   <button
                     type="button"
                     onClick={() => handleCopy(location.primaryAddress, 'address')}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-medium text-[#111827] transition-colors hover:border-[#111827] cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#111827] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     {copiedField === 'address' ? (
                       <>
@@ -127,7 +127,7 @@ export function LocationSection({ onNavigate }: LocationSectionProps) {
                 <ul className="space-y-1.5 border-t border-[#F1F5F9] pt-4 text-xs text-[#64748B]">
                   {location.nearbyLandmarks.map((landmark) => (
                     <li key={landmark} className="flex items-start gap-2">
-                      <span aria-hidden="true" className="text-[#E8450A]">â€”</span>
+                      <span aria-hidden="true" className="text-[#E8450A]">—</span>
                       <span>{landmark}</span>
                     </li>
                   ))}
@@ -204,5 +204,3 @@ export function LocationSection({ onNavigate }: LocationSectionProps) {
     </section>
   );
 }
-
-

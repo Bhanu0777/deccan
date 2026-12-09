@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { PROPERTY_CONFIG } from '../config/propertyConfig';
 import { PagePath } from '../routes';
 
 interface TopBarProps {
@@ -52,19 +51,16 @@ export function TopBar({ currentPath, onNavigate }: TopBarProps) {
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-200 ${
           scrolled || mobileOpen
             ? 'bg-[#0f0f0f]/95 backdrop-blur-md border-b border-white/8'
-            : 'bg-gradient-to-b from-[#0f0f0f]/70 to-transparent'
+            : 'bg-gradient-to-b from-[#0f0f0f]/75 to-transparent'
         }`}
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
-        {/* Safe-area top padding for notched phones */}
-        <div
-          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8 lg:px-10"
-          style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
-        >
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
           {/* Logo */}
           <a
             href="/"
             onClick={(e) => handleNavClick(e, '/')}
-            className="font-display text-lg font-700 text-white shrink-0"
+            className="font-display text-base sm:text-lg font-700 text-white whitespace-nowrap shrink-0"
           >
             <span className="text-[#E8450A]">Deccan</span> Dormitory
           </a>
@@ -79,7 +75,7 @@ export function TopBar({ currentPath, onNavigate }: TopBarProps) {
                   href={item.path}
                   onClick={(e) => handleNavClick(e, item.path)}
                   aria-current={active ? 'page' : undefined}
-                  className={`text-sm transition-colors ${
+                  className={`text-sm transition-colors whitespace-nowrap shrink-0 ${
                     active ? 'text-[#E8450A] font-600' : 'text-white/65 hover:text-white font-500'
                   }`}
                 >
@@ -89,15 +85,15 @@ export function TopBar({ currentPath, onNavigate }: TopBarProps) {
             })}
           </nav>
 
-          {/* Desktop CTA + mobile menu button */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* CTA + mobile menu button */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => nav('/book')}
-              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#E8450A] px-4 text-sm font-700 text-white hover:bg-[#C93A08] active:scale-95 transition-all cursor-pointer"
+              className="inline-flex h-9 items-center gap-1 rounded-lg bg-[#E8450A] px-3 sm:px-4 text-xs sm:text-sm font-700 text-white hover:bg-[#C93A08] active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
-              Book Now
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <span>Book Now</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
 
             <button
@@ -105,7 +101,7 @@ export function TopBar({ currentPath, onNavigate }: TopBarProps) {
               onClick={() => setMobileOpen(v => !v)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
-              className="md:hidden flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white cursor-pointer"
+              className="md:hidden flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white cursor-pointer active:scale-95 transition-transform"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -117,9 +113,12 @@ export function TopBar({ currentPath, onNavigate }: TopBarProps) {
       {mobileOpen && (
         <div
           className="fixed inset-0 z-30 bg-[#0f0f0f] flex flex-col md:hidden"
-          style={{ paddingTop: 'env(safe-area-inset-top, 64px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+          style={{
+            paddingTop: 'calc(64px + env(safe-area-inset-top, 0px))',
+            paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+          }}
         >
-          <div className="flex-1 flex flex-col justify-center px-8 gap-1">
+          <nav className="flex-1 flex flex-col justify-center px-6 gap-1 overflow-y-auto">
             {NAV_LINKS.map((item) => {
               const active = currentPath === item.path;
               return (
@@ -128,25 +127,25 @@ export function TopBar({ currentPath, onNavigate }: TopBarProps) {
                   href={item.path}
                   onClick={(e) => handleNavClick(e, item.path)}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex items-center justify-between py-5 border-b border-white/8 text-2xl font-display font-700 transition-colors ${
+                  className={`flex items-center justify-between py-4 border-b border-white/8 text-2xl font-display font-700 transition-colors ${
                     active ? 'text-[#E8450A]' : 'text-white'
                   }`}
                 >
                   {item.label}
-                  <ArrowUpRight className="h-5 w-5 text-white/25" />
+                  <ArrowUpRight className="h-5 w-5 text-white/25" aria-hidden="true" />
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          <div className="px-8 pb-10">
+          <div className="px-6 pb-8 pt-4">
             <button
               type="button"
               onClick={() => nav('/book')}
-              className="w-full h-14 flex items-center justify-center gap-2 rounded-2xl bg-[#E8450A] text-base font-700 text-white cursor-pointer active:scale-95 transition-all"
+              className="w-full h-13 flex items-center justify-center gap-2 rounded-2xl bg-[#E8450A] text-base font-700 text-white cursor-pointer active:scale-95 transition-all"
             >
               Book on WhatsApp
-              <ArrowUpRight className="h-5 w-5" />
+              <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
